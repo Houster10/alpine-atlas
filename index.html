@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f7f4" />
+    <meta
+      name="description"
+      content="Explore mapped ski pistes, lifts, restaurants, rentals and parking at Zieleniec Ski Arena, Poland."
+    />
+    <title>Zieleniec Ski Arena — Alpine Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css?v=20261210-polish-resorts" />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+      defer
+    ></script>
+    <script src="zieleniec-data.js?v=20261208-night-service" defer></script>
+    <script src="zieleniec-terrain.js" defer></script>
+    <script src="szklarska-data.js?v=20261208-ski-area-fix" defer></script>
+    <script src="szklarska-terrain.js?v=20261208-multi-resort" defer></script>
+    <script src="karpacz-data.js?v=20261208-unified-boundary" defer></script>
+    <script src="karpacz-terrain.js?v=20261208-ski-area" defer></script>
+    <script src="pec-data.js?v=20261208-pec-black-run" defer></script>
+    <script src="pec-terrain.js?v=20261208-pec" defer></script>
+    <script src="szczyrk-data.js?v=20261210" defer></script>
+    <script src="szczyrk-terrain.js?v=20261210" defer></script>
+    <script src="bialka-data.js?v=20261210" defer></script>
+    <script src="bialka-terrain.js?v=20261210" defer></script>
+    <script src="czarna-gora-data.js?v=20261210" defer></script>
+    <script src="czarna-gora-terrain.js?v=20261210" defer></script>
+    <script src="krynica-data.js?v=20261210" defer></script>
+    <script src="krynica-terrain.js?v=20261210" defer></script>
+    <script src="zakopane-data.js?v=20261210" defer></script>
+    <script src="zakopane-terrain.js?v=20261210" defer></script>
+    <script src="wisla-data.js?v=20261210" defer></script>
+    <script src="wisla-terrain.js?v=20261210" defer></script>
+    <script src="app.js?v=20261210-polish-resorts-2" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Alpine Atlas home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 34 34" fill="none">
+              <path d="M3 25.5 13.8 8l5.1 8.1 3.2-5.2L31 25.5H3Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="m10.5 25.5 5.2-8.3 5.4 8.3" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>alpine<span class="brand-light">atlas</span></span>
+        </a>
+
+        <div class="sidebar-label">YOUR MOUNTAIN</div>
+        <div class="resort-picker" id="resortPicker">
+          <button class="resort-select" id="resortSelectButton" type="button" aria-expanded="false" aria-controls="resortOptions">
+            <span class="resort-icon" aria-hidden="true">⌁</span>
+            <span class="resort-select-copy">
+              <strong id="resortName">Zieleniec Ski Arena</strong>
+              <span id="resortSubtitle">Duszniki-Zdrój · Poland</span>
+            </span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </button>
+          <div class="resort-options" id="resortOptions" role="group" aria-label="Choose a ski area" hidden>
+            <button class="resort-option" type="button" data-resort="zieleniec" aria-pressed="true">
+              <span class="resort-option-name">Zieleniec Ski Arena</span>
+              <span class="resort-option-location">Duszniki-Zdrój · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="szklarska" aria-pressed="false">
+              <span class="resort-option-name">Szklarska Poręba</span>
+              <span class="resort-option-location">Karkonosze · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="karpacz" aria-pressed="false">
+              <span class="resort-option-name">Karpacz</span>
+              <span class="resort-option-location">Karkonosze · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="szczyrk" aria-pressed="false">
+              <span class="resort-option-name">Szczyrk</span>
+              <span class="resort-option-location">Beskid Śląski · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="bialka" aria-pressed="false">
+              <span class="resort-option-name">Białka Tatrzańska</span>
+              <span class="resort-option-location">Podhale · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="czarna-gora" aria-pressed="false">
+              <span class="resort-option-name">Czarna Góra Resort</span>
+              <span class="resort-option-location">Masyw Śnieżnika · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="krynica" aria-pressed="false">
+              <span class="resort-option-name">Krynica-Zdrój</span>
+              <span class="resort-option-location">Beskid Sądecki · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="zakopane" aria-pressed="false">
+              <span class="resort-option-name">Zakopane</span>
+              <span class="resort-option-location">Podhale · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="wisla" aria-pressed="false">
+              <span class="resort-option-name">Wisła</span>
+              <span class="resort-option-location">Beskid Śląski · Poland</span>
+            </button>
+            <button class="resort-option" type="button" data-resort="pec" aria-pressed="false">
+              <span class="resort-option-name">Pec pod Sněžkou</span>
+              <span class="resort-option-location">Krkonoše · Czech Republic</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-heading">
+          <span>Explore the resort</span>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
+        <p class="sidebar-subtitle">Mapped pistes, lifts &amp; mountain stops.</p>
+
+        <section class="conditions-card" aria-label="Resort map data">
+          <div class="conditions-top">
+            <span class="eyebrow">RESORT MAP DATA</span>
+            <span class="snapshot-tag">OSM</span>
+          </div>
+          <div class="conditions-main">
+            <span class="temperature" id="snapshotRunCount">0</span>
+            <span class="weather-copy"><strong>mapped pistes</strong><span>OpenStreetMap snapshot</span></span>
+          </div>
+          <div class="conditions-divider"></div>
+          <div class="condition-stats">
+            <div><span>Named pistes</span><strong id="snapshotNamedCount">0</strong></div>
+            <div><span>Mapped lifts</span><strong id="snapshotLiftCount">0</strong></div>
+            <div><span>Places</span><strong id="snapshotPlaceCount">0</strong></div>
+          </div>
+        </section>
+
+        <div class="runs-heading">
+          <div>
+            <span class="section-title">Named pistes</span>
+            <span class="runs-count" id="namedRunCount">0 in OSM</span>
+          </div>
+          <button class="text-button" id="showAllRuns" type="button">Fit map <span aria-hidden="true">→</span></button>
+        </div>
+
+        <label class="run-list-filter" for="runDifficultyFilter">
+          <span>Difficulty</span>
+          <select id="runDifficultyFilter">
+            <option value="all">All difficulties</option>
+            <option value="green">Green · very easy</option>
+            <option value="blue">Blue · easy</option>
+            <option value="red">Red · difficult</option>
+            <option value="black">Black · expert</option>
+            <option value="unrated">Unrated</option>
+          </select>
+        </label>
+        <div class="run-list" id="runList" aria-label="Named mapped ski pistes"></div>
+        <p class="run-list-empty" id="runListEmpty" hidden>No named pistes match these filters.</p>
+        <p class="run-list-source" id="runListSource"></p>
+
+        <div class="sidebar-footer">
+          <span class="footer-mountain" aria-hidden="true">△</span>
+          <span>Plan your next perfect day.</span>
+          <button type="button" id="shareButton" aria-label="Copy map link" title="Copy map link">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M8 10.5 12 6.5m-6.2 6.8-1.1 1.1a2.8 2.8 0 0 1-4-4l3-3a2.8 2.8 0 0 1 4 0M14 6.7l1.1-1.1a2.8 2.8 0 1 1 4 4l-3 3a2.8 2.8 0 0 1-4 0" transform="translate(.5 .5)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Explore</span><span class="breadcrumb-slash">/</span><strong>Zieleniec</strong></div>
+          <div class="topbar-actions">
+            <span class="demo-badge"><span></span> OSM SNAPSHOT</span>
+            <button class="icon-button help-button" id="aboutButton" type="button" aria-label="About this map" title="About this map">?</button>
+            <button class="profile-button" type="button" aria-label="Your profile">A</button>
+          </div>
+        </header>
+
+        <section class="map-heading">
+          <div>
+            <div class="location-kicker"><span class="location-pin" aria-hidden="true">⌖</span> <span id="resortRegion">ORLICKÉ MOUNTAINS, POLAND</span> <span class="kicker-divider">·</span> <span id="resortCoordinates">50.34° N, 16.38° E</span></div>
+            <h1>Find your <em>line.</em></h1>
+            <p id="resortDescription">Explore mapped pistes and mountain stops at Zieleniec Ski Arena.</p>
+          </div>
+          <div class="map-heading-right">
+            <span class="updated-label"><span class="live-dot" aria-hidden="true"></span> Mapped resort</span>
+            <span class="updated-time" id="snapshotDate">OpenStreetMap snapshot · 8 Dec 2026</span>
+          </div>
+        </section>
+
+        <section class="map-card" aria-label="Interactive ski resort map">
+          <div id="map" role="application" aria-label="Map showing ski runs and mountain facilities"></div>
+
+          <div class="map-toolbar">
+            <label class="search-box">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" stroke="currentColor" stroke-width="1.6" /><path d="m13.2 13.2 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+              <input id="mapSearch" type="search" placeholder="Find a piste or place" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <div class="map-toolbar-actions">
+              <div class="layer-control" aria-label="Map layers">
+                <button class="layer-button active" type="button" data-layer="runs"><span class="layer-run-icon" aria-hidden="true"></span> Runs</button>
+                <button class="layer-button active" type="button" data-layer="lifts"><span class="layer-lift-icon" aria-hidden="true">↗</span> Lifts</button>
+                <button class="layer-button" type="button" data-layer="places"><span class="layer-place-icon" aria-hidden="true">●</span> Places</button>
+                <button class="layer-button active" type="button" data-layer="boundary" aria-label="Toggle approximate ski-area boundary" title="Toggle approximate ski-area boundary">Boundary</button>
+                <button class="layer-button" type="button" data-layer="evening" aria-label="Highlight pistes with evening service or mapped lighting" title="Highlight pistes with evening service or mapped lighting"><span class="layer-night-icon" aria-hidden="true">☾</span> Night</button>
+              </div>
+              <button class="plan-route-button" id="openPlanner" type="button">Plan a route <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+
+          <div class="place-filters" id="placeFilters" hidden aria-label="Filter places on the map">
+            <span class="place-filter-heading">SHOW ON MAP</span>
+            <label><input type="checkbox" data-place-filter="cafe" checked /><span>Cafés</span><small data-place-count="cafe">0</small></label>
+            <label><input type="checkbox" data-place-filter="restaurant" checked /><span>Restaurants</span><small data-place-count="restaurant">0</small></label>
+            <label><input type="checkbox" data-place-filter="parking" checked /><span>Parking</span><small data-place-count="parking">0</small></label>
+            <label><input type="checkbox" data-place-filter="rental" checked /><span>Ski rental</span><small data-place-count="rental">0</small></label>
+          </div>
+
+          <div class="map-controls">
+            <button type="button" id="fullscreenMap" aria-label="View map fullscreen" title="View map fullscreen">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 3H3v4m0-4 5 5m5-5h4v4m0-4-5 5M3 13v4h4m-4 0 5-5m9 1v4h-4m4 0-5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <button type="button" id="zoomIn" aria-label="Zoom in">+</button>
+            <button type="button" id="zoomOut" aria-label="Zoom out">−</button>
+            <span class="map-control-divider"></span>
+            <button type="button" id="locateButton" aria-label="Return to resort overview" title="Resort overview">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5v3m0 9v3m7.5-7.5h-3m-9 0h-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /><circle cx="10" cy="10" r="4.25" stroke="currentColor" stroke-width="1.5" /><circle cx="10" cy="10" r="1.25" fill="currentColor" /></svg>
+            </button>
+          </div>
+
+          <div class="map-legend">
+            <span class="legend-title">DIFFICULTY</span>
+            <span><i class="legend-line green"></i>Very easy</span>
+            <span><i class="legend-line blue"></i>Easy</span>
+            <span><i class="legend-line red"></i>Difficult</span>
+            <span><i class="legend-line black"></i>Expert</span>
+            <span><i class="legend-line planned"></i>Planned</span>
+            <span><i class="legend-area"></i>Mapped area extent</span>
+            <span><i class="legend-line evening"></i>Evening skiing</span>
+          </div>
+
+          <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
+        </section>
+
+        <section class="planned-route" id="plannedRoute" hidden aria-label="Planned route">
+          <div class="planned-route-header">
+            <div>
+              <span class="eyebrow">YOUR PISTE SEQUENCE</span>
+              <h2 id="planTitle">Route suggestion</h2>
+              <p id="planSummary"></p>
+            </div>
+            <div class="planned-route-actions">
+              <button class="text-button" id="changeRoute" type="button">Adjust</button>
+              <button class="route-clear-button" id="clearRoute" type="button" aria-label="Clear planned route">×</button>
+            </div>
+          </div>
+          <p class="planned-route-note">Pistes are chained downhill using estimated terrain direction and endpoints within 40 m; runs with unclear direction are excluded. Lift transfers, closures, and on-snow connections are not verified.</p>
+          <ol class="planned-route-steps" id="plannedRouteSteps"></ol>
+        </section>
+
+        <section class="map-summary" aria-label="Map summary">
+          <div class="summary-item"><span class="summary-icon run-summary" aria-hidden="true">↘</span><span><strong id="mapRunCount">0</strong><small>mapped pistes</small></span></div>
+          <div class="summary-item"><span class="summary-icon lift-summary" aria-hidden="true">↗</span><span><strong id="mapLiftCount">0</strong><small>mapped lifts</small></span></div>
+          <div class="summary-item"><span class="summary-icon place-summary" aria-hidden="true">⌖</span><span><strong id="mapPlaceCount">0</strong><small>mapped places</small></span></div>
+          <div class="map-summary-note"><span class="info-mark">i</span> Parking is marked free/paid only when tagged; otherwise fee is unknown.</div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <dialog class="about-dialog" id="aboutDialog">
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Close">×</button>
+      <span class="dialog-icon">✳</span>
+      <p class="eyebrow">ABOUT THIS MAP</p>
+      <h2>Mapped trails, not live status.</h2>
+      <p id="aboutCopy"></p>
+      <button class="dialog-done" id="dialogDone" type="button">Got it</button>
+    </dialog>
+    <dialog class="planner-dialog" id="plannerDialog" aria-labelledby="plannerTitle">
+      <button class="dialog-close" id="closePlanner" type="button" aria-label="Close route planner">×</button>
+      <span class="dialog-icon">↘</span>
+      <p class="eyebrow" id="plannerEyebrow">ZIELENIEC ROUTE PLANNER</p>
+      <h2 id="plannerTitle">Build a piste sequence.</h2>
+      <p class="planner-intro">Choose a difficulty and target distance. The planner links downhill pistes when mapped endpoints are within 40 metres.</p>
+      <form id="plannerForm">
+        <label class="planner-field" for="plannerDifficulty">Difficulty</label>
+        <select id="plannerDifficulty">
+          <option value="easy">Easy only</option>
+          <option value="intermediate" selected>Up to intermediate</option>
+          <option value="advanced">Include advanced</option>
+        </select>
+        <label class="planner-field" for="plannerDistance">Target downhill distance</label>
+        <select id="plannerDistance">
+          <option value="1000">Very short · about 1 km</option>
+          <option value="2000">Short · about 2 km</option>
+          <option value="4000" selected>Medium · about 4 km</option>
+          <option value="6000">Long · about 6 km</option>
+        </select>
+        <label class="planner-field" for="plannerStart">Start at a named piste (optional)</label>
+        <select id="plannerStart">
+          <option value="">Choose automatically</option>
+        </select>
+        <p class="planner-caveat">This is a map-based suggestion, not turn-by-turn navigation. It does not verify lift transfers, current openings, or on-snow safety.</p>
+        <p class="planner-error" id="plannerError" role="alert" hidden></p>
+        <div class="planner-dialog-actions">
+          <button class="dialog-cancel" id="cancelPlanner" type="button">Cancel</button>
+          <button class="dialog-done" type="submit">Build route</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
